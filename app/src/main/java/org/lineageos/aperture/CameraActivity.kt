@@ -1455,6 +1455,17 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
     }
 
     /**
+     * Resolution selector for the preview stream.
+     * @param aspectRatio CameraX AspectRatio.RATIO_* of the output being captured.
+     * @return a selector preferring that aspect ratio, falling back automatically.
+     */
+    private fun previewResolutionSelector(aspectRatio: Int) = ResolutionSelector.Builder()
+        .setAspectRatioStrategy(
+            AspectRatioStrategy(aspectRatio, AspectRatioStrategy.FALLBACK_RULE_AUTO)
+        )
+        .build()
+
+    /**
      * Rebind cameraProvider use cases
      */
     private fun bindCameraUseCases(cameraConfiguration: CameraConfiguration) {
@@ -1538,6 +1549,10 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
                         )
                         .build()
 
+                // Preview in the photo aspect ratio, so the viewfinder shows what is captured
+                viewModel.cameraController.previewResolutionSelector =
+                    previewResolutionSelector(cameraConfiguration.photoAspectRatio)
+
                 CameraController.IMAGE_CAPTURE
             }
 
@@ -1566,6 +1581,15 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
                 // Set the quality
                 viewModel.cameraController.videoCaptureQualitySelector =
                     QualitySelector.from(cameraConfiguration.videoQuality)
+
+                // Preview in the video's aspect ratio: CameraX defaults Preview to 4:3, which
+                // showed a wider field of view than a 16:9 recording
+                viewModel.cameraController.previewResolutionSelector = previewResolutionSelector(
+                    when (cameraConfiguration.videoQuality) {
+                        Quality.SD -> AspectRatio.RATIO_4_3
+                        else -> AspectRatio.RATIO_16_9
+                    }
+                )
 
                 // Set the dynamic range
                 viewModel.cameraController.videoCaptureDynamicRange =
