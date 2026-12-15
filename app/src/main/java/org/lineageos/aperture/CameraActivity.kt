@@ -10,6 +10,7 @@ import android.app.KeyguardManager
 import android.content.ClipData
 import android.content.Intent
 import android.content.pm.ActivityInfo
+import android.content.pm.PackageManager
 import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.graphics.Rect
@@ -1791,15 +1792,7 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
             galleryButtonUri?.also { uri ->
                 // Try to open the Uri in the non secure gallery
                 dismissKeyguardAndRun {
-                    mutableListOf<String>().apply {
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                            add(MediaStore.ACTION_REVIEW)
-                        }
-                        add(Intent.ACTION_VIEW)
-                    }.forEach {
-                        val intent = Intent(it, uri).apply {
-                            flags = Intent.FLAG_GRANT_READ_URI_PERMISSION
-                        }
+                    galleryIntentsFor(uri).forEach { intent ->
                         runCatching {
                             startActivity(intent)
                             return@dismissKeyguardAndRun
@@ -1817,6 +1810,47 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
                     }
                 }
             }
+        }
+    }
+
+    /**
+     * Intents to try, in order, to open a capture in a gallery app.
+     *
+     * The review action (swipe through the recent captures) is usually handled by a single
+     * app, so starting it first always opened that app and Android never asked. Instead:
+     * when the user has a default app for viewing this media and it supports the review
+     * action, review in that app; otherwise view, which makes Android ask which app to use
+     * (with "Just once" / "Always") when there is no default. Review stays as a last resort.
+     *
+     * @param uri The capture's media URI
+     * @return The intents, most preferred first
+     */
+    private fun galleryIntentsFor(uri: Uri): List<Intent> {
+        val view = Intent(Intent.ACTION_VIEW, uri).apply {
+            flags = Intent.FLAG_GRANT_READ_URI_PERMISSION
+        }
+        val review = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            Intent(MediaStore.ACTION_REVIEW, uri).apply {
+                flags = Intent.FLAG_GRANT_READ_URI_PERMISSION
+            }
+        } else {
+            null
+        }
+
+        // The chooser (ResolverActivity) belongs to the "android" package
+        val defaultViewer = packageManager.resolveActivity(
+            view, PackageManager.MATCH_DEFAULT_ONLY
+        )?.activityInfo?.packageName?.takeIf { it != "android" }
+
+        return buildList {
+            if (defaultViewer != null && review != null) {
+                val reviewInDefault = Intent(review).setPackage(defaultViewer)
+                if (packageManager.resolveActivity(reviewInDefault, 0) != null) {
+                    add(reviewInDefault)
+                }
+            }
+            add(view)
+            review?.let { add(it) }
         }
     }
 
