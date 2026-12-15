@@ -103,14 +103,22 @@ class CameraRepository(
         )
 
     /**
+     * The camera selector for a camera with an effect. HDR offered through the camera's
+     * scene mode keeps the plain selector (no extension session); the scene mode is set on
+     * the capture requests instead.
+     *
+     * @param camera The camera
+     * @param mode The [androidx.camera.extensions.ExtensionMode.Mode]
+     * @return The selector to bind the use cases with
      * @see ExtensionsManager.getExtensionEnabledCameraSelector
      */
     fun getExtensionEnabledCameraSelector(
         camera: Camera,
         mode: Int,
-    ): CameraSelector = extensionsManager.getExtensionEnabledCameraSelector(
-        camera.cameraSelector, mode
-    )
+    ): CameraSelector = when (camera.usesHdrSceneMode(mode)) {
+        true -> camera.cameraSelector
+        false -> extensionsManager.getExtensionEnabledCameraSelector(camera.cameraSelector, mode)
+    }
 
     private fun CameraInfo.isInternalCameraAllowed(): Boolean {
         val camera2CameraInfo = Camera2CameraInfo.from(this)

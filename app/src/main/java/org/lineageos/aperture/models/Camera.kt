@@ -17,6 +17,7 @@ import androidx.camera.core.CameraState
 import androidx.camera.core.ExperimentalLensFacing
 import androidx.camera.core.ExperimentalZeroShutterLag
 import androidx.camera.core.ImageCapture
+import androidx.camera.extensions.ExtensionMode
 import androidx.camera.extensions.ExtensionsManager
 import androidx.camera.video.Quality
 import androidx.camera.video.Recorder
@@ -39,7 +40,7 @@ class Camera private constructor(
     cameraInfo: CameraInfo,
     val logicalZoomRatios: SortedMap<Float, Float>,
     additionalVideoFrameRates: Map<Quality, Map<FrameRate, Boolean>>,
-    val supportedExtensionModes: Set<Int>,
+    extensionModes: Set<Int>,
 ) {
     /**
      * The [androidx.camera.core.CameraSelector] for this camera.
@@ -71,6 +72,25 @@ class Camera private constructor(
         cameraInfo.exposureState.exposureCompensationRange.toClosedRange<Int>()
 
     val intrinsicZoomRatio = cameraInfo.intrinsicZoomRatio
+
+    /**
+     * HDR through the camera's own HDR scene mode, for cameras that offer the scene mode but
+     * no HDR camera extension (e.g. HAL1 cameras behind the camera2 legacy layer, where the
+     * HAL merges the exposure bracket itself).
+     */
+    private val hdrViaSceneMode = ExtensionMode.HDR !in extensionModes &&
+            camera2CameraInfo.getCameraCharacteristic(
+                CameraCharacteristics.CONTROL_AVAILABLE_SCENE_MODES
+            )?.contains(CameraMetadata.CONTROL_SCENE_MODE_HDR) == true
+
+    /**
+     * The [ExtensionMode.Mode]s the effect button offers: the camera extensions, plus HDR
+     * when it is available as a scene mode.
+     */
+    val supportedExtensionModes: Set<Int> = when (hdrViaSceneMode) {
+        true -> extensionModes + ExtensionMode.NONE + ExtensionMode.HDR
+        false -> extensionModes
+    }
 
     private val imageCaptureCapabilities = ImageCapture.getImageCaptureCapabilities(cameraInfo)
 
@@ -261,6 +281,16 @@ class Camera private constructor(
     fun supportsExtensionMode(extensionMode: Int): Boolean {
         return supportedExtensionModes.contains(extensionMode)
     }
+
+    /**
+     * Whether the HDR effect of this camera is its HDR scene mode rather than a camera
+     * extension: set on the regular capture session's requests, with no extension session.
+     *
+     * @param extensionMode The selected [ExtensionMode.Mode]
+     * @return True if [extensionMode] is HDR and HDR is offered through the scene mode
+     */
+    fun usesHdrSceneMode(extensionMode: Int) =
+        extensionMode == ExtensionMode.HDR && hdrViaSceneMode
 
     fun supportsCameraMode(cameraMode: CameraMode): Boolean {
         return when (cameraMode) {

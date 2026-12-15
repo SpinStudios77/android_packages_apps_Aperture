@@ -16,6 +16,8 @@ import android.graphics.Color
 import android.graphics.Rect
 import android.graphics.drawable.AnimatedVectorDrawable
 import android.graphics.drawable.ColorDrawable
+import android.hardware.camera2.CameraMetadata
+import android.hardware.camera2.CaptureRequest
 import android.icu.text.DecimalFormat
 import android.net.Uri
 import android.os.Build
@@ -1678,6 +1680,23 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
                 .setColorCorrectionAberrationMode(camera2Options.colorCorrectionAberrationMode)
                 .setDistortionCorrectionMode(camera2Options.distortionCorrectionMode)
                 .setHotPixelMode(camera2Options.hotPixelMode)
+                .apply {
+                    // HDR through the camera's scene mode (see Camera.usesHdrSceneMode)
+                    if (cameraConfiguration is CameraConfiguration.Photo &&
+                        cameraConfiguration.camera.usesHdrSceneMode(
+                            cameraConfiguration.extensionMode
+                        )
+                    ) {
+                        setCaptureRequestOption(
+                            CaptureRequest.CONTROL_MODE,
+                            CameraMetadata.CONTROL_MODE_USE_SCENE_MODE
+                        )
+                        setCaptureRequestOption(
+                            CaptureRequest.CONTROL_SCENE_MODE,
+                            CameraMetadata.CONTROL_SCENE_MODE_HDR
+                        )
+                    }
+                }
                 .build()
             )
         }
