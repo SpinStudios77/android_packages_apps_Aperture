@@ -1681,20 +1681,16 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
                 .setDistortionCorrectionMode(camera2Options.distortionCorrectionMode)
                 .setHotPixelMode(camera2Options.hotPixelMode)
                 .apply {
-                    // HDR through the camera's scene mode (see Camera.usesHdrSceneMode)
-                    if (cameraConfiguration is CameraConfiguration.Photo &&
-                        cameraConfiguration.camera.usesHdrSceneMode(
-                            cameraConfiguration.extensionMode
-                        )
-                    ) {
+                    // Effects through the camera's scene modes (see Camera.sceneModeFor)
+                    val sceneMode = (cameraConfiguration as? CameraConfiguration.Photo)?.let {
+                        it.camera.sceneModeFor(it.extensionMode)
+                    }
+                    if (sceneMode != null) {
                         setCaptureRequestOption(
                             CaptureRequest.CONTROL_MODE,
                             CameraMetadata.CONTROL_MODE_USE_SCENE_MODE
                         )
-                        setCaptureRequestOption(
-                            CaptureRequest.CONTROL_SCENE_MODE,
-                            CameraMetadata.CONTROL_SCENE_MODE_HDR
-                        )
+                        setCaptureRequestOption(CaptureRequest.CONTROL_SCENE_MODE, sceneMode)
                     }
                 }
                 .build()

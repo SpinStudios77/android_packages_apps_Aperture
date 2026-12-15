@@ -74,22 +74,28 @@ class Camera private constructor(
     val intrinsicZoomRatio = cameraInfo.intrinsicZoomRatio
 
     /**
-     * HDR through the camera's own HDR scene mode, for cameras that offer the scene mode but
-     * no HDR camera extension (e.g. HAL1 cameras behind the camera2 legacy layer, where the
-     * HAL merges the exposure bracket itself).
+     * Effects offered through the camera's own scene modes, for cameras that have the scene
+     * mode but not the matching camera extension (e.g. HAL1 cameras behind the camera2
+     * legacy layer, whose camera module merges the multi-frame burst itself): HDR and Night.
+     * Maps the [ExtensionMode.Mode] to the CONTROL_SCENE_MODE_* value to request.
      */
-    private val hdrViaSceneMode = ExtensionMode.HDR !in extensionModes &&
-            camera2CameraInfo.getCameraCharacteristic(
-                CameraCharacteristics.CONTROL_AVAILABLE_SCENE_MODES
-            )?.contains(CameraMetadata.CONTROL_SCENE_MODE_HDR) == true
+    private val sceneModeEffects: Map<Int, Int> = run {
+        val sceneModes = camera2CameraInfo.getCameraCharacteristic(
+            CameraCharacteristics.CONTROL_AVAILABLE_SCENE_MODES
+        )?.toSet().orEmpty()
+        mapOf(
+            ExtensionMode.HDR to CameraMetadata.CONTROL_SCENE_MODE_HDR,
+            ExtensionMode.NIGHT to CameraMetadata.CONTROL_SCENE_MODE_NIGHT,
+        ).filter { (effect, sceneMode) -> effect !in extensionModes && sceneMode in sceneModes }
+    }
 
     /**
-     * The [ExtensionMode.Mode]s the effect button offers: the camera extensions, plus HDR
-     * when it is available as a scene mode.
+     * The [ExtensionMode.Mode]s the effect button offers: the camera extensions, plus the
+     * effects available as scene modes.
      */
-    val supportedExtensionModes: Set<Int> = when (hdrViaSceneMode) {
-        true -> extensionModes + ExtensionMode.NONE + ExtensionMode.HDR
-        false -> extensionModes
+    val supportedExtensionModes: Set<Int> = when (sceneModeEffects.isEmpty()) {
+        true -> extensionModes
+        false -> extensionModes + ExtensionMode.NONE + sceneModeEffects.keys
     }
 
     private val imageCaptureCapabilities = ImageCapture.getImageCaptureCapabilities(cameraInfo)
@@ -283,14 +289,14 @@ class Camera private constructor(
     }
 
     /**
-     * Whether the HDR effect of this camera is its HDR scene mode rather than a camera
-     * extension: set on the regular capture session's requests, with no extension session.
+     * The scene mode behind an effect, when this camera offers that effect through a scene
+     * mode rather than a camera extension: it is set on the regular capture session's
+     * requests, with no extension session.
      *
      * @param extensionMode The selected [ExtensionMode.Mode]
-     * @return True if [extensionMode] is HDR and HDR is offered through the scene mode
+     * @return The CONTROL_SCENE_MODE_* value, or null if the effect is not a scene mode
      */
-    fun usesHdrSceneMode(extensionMode: Int) =
-        extensionMode == ExtensionMode.HDR && hdrViaSceneMode
+    fun sceneModeFor(extensionMode: Int): Int? = sceneModeEffects[extensionMode]
 
     fun supportsCameraMode(cameraMode: CameraMode): Boolean {
         return when (cameraMode) {
