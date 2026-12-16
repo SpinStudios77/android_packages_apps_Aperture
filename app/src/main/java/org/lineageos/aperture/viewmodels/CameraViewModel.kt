@@ -57,6 +57,7 @@ import kotlinx.coroutines.flow.runningFold
 import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.sync.Mutex
 import org.lineageos.aperture.ext.applicationContext
 import org.lineageos.aperture.ext.broadcastReceiverFlow
@@ -91,6 +92,7 @@ import org.lineageos.aperture.models.TimerMode
 import org.lineageos.aperture.qr.QrImageAnalyzer
 import org.lineageos.aperture.repositories.CameraRepository
 import org.lineageos.aperture.utils.CameraSoundsUtils
+import org.lineageos.aperture.utils.ExifUtils
 import org.lineageos.aperture.utils.StorageUtils
 import java.io.ByteArrayOutputStream
 import java.util.concurrent.ExecutorService
@@ -1074,6 +1076,11 @@ class CameraViewModel(application: Application) : ApertureViewModel(application)
             photoOutputStream,
         )
 
+        // Mirrored selfies are stored upright afterwards (see ExifUtils.bakeMirroredOrientation)
+        val bakeMirror = cameraFacing.value == CameraFacing.FRONT
+                && preferencesRepository.photoFfcMirror.value
+                && mimeType == "image/jpeg"
+
         // Set up image capture listener, which is triggered after photo has
         // been taken
         val onImageSavedCallback = object : ImageCapture.OnImageSavedCallback {
@@ -1089,6 +1096,29 @@ class CameraViewModel(application: Application) : ApertureViewModel(application)
                     "Photo capture succeeded: ${output.savedUri} format = ${output.imageFormat}"
                 )
 
+                val savedUri = output.savedUri
+                if (bakeMirror && savedUri != null && output.imageFormat !in RAW_FORMATS) {
+                    viewModelScope.launch(Dispatchers.IO) {
+                        runCatching {
+                            ExifUtils.bakeMirroredOrientation(
+                                applicationContext.contentResolver, savedUri
+                            )
+                        }.onFailure {
+                            Log.e(LOG_TAG, "Couldn't store the mirrored photo upright", it)
+                        }
+                        withContext(Dispatchers.Main) { onImageReady(output) }
+                    }
+                } else {
+                    onImageReady(output)
+                }
+            }
+
+            /**
+             * Announce a saved photo once its file is final.
+             *
+             * @param output The capture's output results
+             */
+            private fun onImageReady(output: ImageCapture.OutputFileResults) {
                 if (!inSingleCaptureMode.value) {
                     output.savedUri?.let {
                         mediaRepository.broadcastNewPicture(it)
