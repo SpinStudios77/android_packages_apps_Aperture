@@ -1732,10 +1732,11 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
                     error(R.drawable.ic_image)
                     fallback(R.drawable.ic_image)
                     listener(
-                        onCancel = {
-                            galleryButtonPreviewImageView.isVisible = false
-                            galleryButtonIconImageView.isVisible = true
-                        },
+                        // A cancelled load was replaced by a newer one, which sets the
+                        // button when it ends: hiding the preview here could come after the
+                        // newer load had already shown it (several media updates follow a
+                        // long HDR save) and left the button empty.
+                        onCancel = { },
                         onError = { _, _ ->
                             galleryButtonPreviewImageView.isVisible = false
                             galleryButtonIconImageView.isVisible = true
