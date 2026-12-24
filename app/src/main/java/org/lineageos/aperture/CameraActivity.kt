@@ -83,6 +83,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.guava.await
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -713,6 +714,10 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
 
         launch {
             viewModel.cameraConfiguration.collectLatest { cameraConfiguration ->
+                // Coming back soon after leaving the app during a recording, that video may still
+                // have to be finished.
+                viewModel.cameraState.first { it == CameraState.IDLE }
+
                 bindCameraUseCases(cameraConfiguration)
             }
         }
