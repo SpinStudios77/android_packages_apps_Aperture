@@ -103,6 +103,12 @@ class OverlaysRepository(private val context: Context) {
         }.toMap()
 
     /**
+     * @see R.array.config_extraSupportedSurfaceCombinations
+     */
+    val extraSupportedSurfaceCombinations =
+        getStringArray(R.array.config_extraSupportedSurfaceCombinations)
+
+    /**
      * @see R.array.config_logicalZoomRatios
      */
     val logicalZoomRatios = buildMap<String, MutableMap<Float, Float>> {

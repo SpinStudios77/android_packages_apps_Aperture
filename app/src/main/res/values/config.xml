@@ -59,6 +59,20 @@
         <!-- No additional configuration is added by default. -->
     </string-array>
 
+    <!-- Combinations of camera streams that work although the camera's hardware level doesn't
+         guarantee them. Without them CameraX draws the preview and the video itself from a
+         single stream, which can be too slow for large videos.
+         Format: camera ID, "=", then format:size of each stream. A stream may be smaller than
+         named here.
+         Example, 4K video next to the preview with a camera of hardware level LEGACY:
+             <string-array name="config_extraSupportedSurfaceCombinations">
+                 <item>0=PRIV:PREVIEW,PRIV:MAXIMUM</item>
+             </string-array>
+         See: CameraXConfig.Builder.setExtraSupportedSurfaceCombinations() for more info. -->
+    <string-array name="config_extraSupportedSurfaceCombinations">
+        <!-- No combination is added by default. -->
+    </string-array>
+
     <!-- An array of triplets made of (camera ID, approximate zoom ratio, exact zoom ratio).
          These values will be added to the lens selector if one or more cameras uses the
          multi-camera API to let the user select which lens to use.
