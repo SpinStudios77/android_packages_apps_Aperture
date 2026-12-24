@@ -46,6 +46,7 @@ import androidx.camera.core.AspectRatio
 import androidx.camera.core.ExperimentalZeroShutterLag
 import androidx.camera.core.ImageCapture
 import androidx.camera.core.MirrorMode
+import androidx.camera.core.SurfaceRequest
 import androidx.camera.core.resolutionselector.AspectRatioStrategy
 import androidx.camera.core.resolutionselector.ResolutionSelector
 import androidx.camera.extensions.ExtensionMode
@@ -59,6 +60,7 @@ import androidx.camera.viewfinder.core.ZoomGestureDetector
 import androidx.cardview.widget.CardView
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
+import androidx.core.util.toRange
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -1584,6 +1586,13 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
                 // Set the quality
                 viewModel.cameraController.videoCaptureQualitySelector =
                     QualitySelector.from(cameraConfiguration.videoQuality)
+
+                // Set the frame rate. The capture request options set further down only reach the
+                // camera: the encoder would be set up for 30 frames per second, with the clocks and
+                // the bitrate for that, and hold up a camera that delivers 60.
+                viewModel.cameraController.videoCaptureTargetFrameRate =
+                    cameraConfiguration.videoFrameRate?.range?.toRange()
+                        ?: SurfaceRequest.FRAME_RATE_RANGE_UNSPECIFIED
 
                 // Preview in the video's aspect ratio: CameraX defaults Preview to 4:3, which
                 // showed a wider field of view than a 16:9 recording
