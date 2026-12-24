@@ -17,4 +17,11 @@ data class VideoQualityInfo(
     val quality: Quality,
     val supportedFrameRates: Set<FrameRate>,
     val supportedDynamicRanges: Set<VideoDynamicRange>,
-)
+) {
+    /**
+     * The [FrameRate] to use as long as the user hasn't chosen one: 30 frames per second if the
+     * camera has it, otherwise the lowest one.
+     */
+    val defaultFrameRate = supportedFrameRates.find { it == FrameRate.FPS_30 }
+        ?: supportedFrameRates.minByOrNull { it.value }
+}

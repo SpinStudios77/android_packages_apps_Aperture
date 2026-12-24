@@ -1469,7 +1469,7 @@ class CameraViewModel(application: Application) : ApertureViewModel(application)
 
             val videoFrameRate = cameraConfiguration.videoFrameRate.takeIf {
                 videoQualityInfo.supportedFrameRates.contains(it)
-            } ?: videoQualityInfo.supportedFrameRates.firstOrNull()
+            } ?: videoQualityInfo.defaultFrameRate
 
             val videoDynamicRange = cameraConfiguration.videoDynamicRange.takeIf {
                 videoQualityInfo.supportedDynamicRanges.contains(it)
@@ -1738,7 +1738,7 @@ class CameraViewModel(application: Application) : ApertureViewModel(application)
 
             val videoFrameRate = preferencesRepository.videoFrameRate.value.takeIf {
                 videoQualityInfo.supportedFrameRates.contains(it)
-            } ?: videoQualityInfo.supportedFrameRates.firstOrNull()
+            } ?: videoQualityInfo.defaultFrameRate
 
             val videoDynamicRange = preferencesRepository.videoDynamicRange.value.takeIf {
                 videoQualityInfo.supportedDynamicRanges.contains(it)
