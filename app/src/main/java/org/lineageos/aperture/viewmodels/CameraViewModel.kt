@@ -950,6 +950,7 @@ class CameraViewModel(application: Application) : ApertureViewModel(application)
                     preferencesRepository.disableJpegWithRaw,
                     preferencesRepository.videoStabilization,
                     preferencesRepository.videoMirrorMode,
+                    preferencesRepository.antiFlickerMode,
                     preferencesRepository.edgeMode,
                     preferencesRepository.noiseReductionMode,
                     preferencesRepository.shadingMode,
@@ -1767,6 +1768,9 @@ class CameraViewModel(application: Application) : ApertureViewModel(application)
         camera: Camera,
         photoCaptureMode: Int,
     ) = CameraConfiguration.Camera2Options(
+        antiFlickerMode = preferencesRepository.antiFlickerMode.value.takeIf {
+            camera.supportedAntiFlickerModes.contains(it)
+        },
         edgeMode = preferencesRepository.edgeMode.value?.takeIf {
             camera.supportedEdgeModes.contains(it) && when (
                 photoCaptureMode
@@ -1833,6 +1837,9 @@ class CameraViewModel(application: Application) : ApertureViewModel(application)
     private fun buildVideoCamera2Options(
         camera: Camera,
     ) = CameraConfiguration.Camera2Options(
+        antiFlickerMode = preferencesRepository.antiFlickerMode.value.takeIf {
+            camera.supportedAntiFlickerModes.contains(it)
+        },
         edgeMode = preferencesRepository.edgeMode.value?.takeIf {
             camera.supportedEdgeModes.contains(it)
                     && EdgeMode.ALLOWED_MODES_ON_VIDEO_MODE.contains(it)

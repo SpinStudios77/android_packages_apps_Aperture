@@ -81,6 +81,8 @@
     <string name="shutter_sound_summary">Seinn fuaim ar ghabháil</string>
     <string name="leveler_title">Leibhéalóir</string>
     <string name="leveler_summary">Táscaire a thaispeánann treoshuíomh gléas</string>
+    <string name="anti_flicker_title">Laghdaigh caochaíl na soilse</string>
+    <string name="anti_flicker_auto">Uathoibríoch</string>
     <string name="gestures_title">Gothaí</string>
     <string name="single_buttons_title">Cnaipí singil</string>
     <string name="camera_button_action_title">Gníomh cnaipe ceamara</string>

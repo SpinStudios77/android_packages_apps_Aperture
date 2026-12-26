@@ -81,6 +81,8 @@
     <string name="shutter_sound_summary">Chwarae sain wrth gymryd llun</string>
     <string name="leveler_title">Lefelydd</string>
     <string name="leveler_summary">Dangosydd i ddangos gorweddiad y ddyfais</string>
+    <string name="anti_flicker_title">Lleihau cryndod goleuadau</string>
+    <string name="anti_flicker_auto">Awtomatig</string>
     <string name="gestures_title">Ystumiau</string>
     <string name="single_buttons_title">Botymau sengl</string>
     <string name="camera_button_action_title">Gweithred botwm camera</string>

@@ -37,6 +37,15 @@
             app:summary="@string/leveler_summary"
             app:title="@string/leveler_title" />
 
+        <ListPreference
+            app:defaultValue="auto"
+            app:entries="@array/anti_flicker_entries"
+            app:entryValues="@array/anti_flicker_values"
+            app:iconSpaceReserved="false"
+            app:key="anti_flicker"
+            app:title="@string/anti_flicker_title"
+            app:useSimpleSummaryProvider="true" />
+
         <Preference
             app:fragment="org.lineageos.aperture.SettingsActivity$GesturesSettingsFragment"
             app:iconSpaceReserved="false"
@@ -119,6 +128,7 @@
 
     <PreferenceCategory
         app:iconSpaceReserved="false"
+        app:key="advanced"
         app:title="@string/advanced_header">
 
         <Preference

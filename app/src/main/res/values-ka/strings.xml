@@ -81,6 +81,8 @@
     <string name="shutter_sound_summary">ხმა გადაღებისას</string>
     <string name="leveler_title">თარაზო</string>
     <string name="leveler_summary">მოწყობილობის დახრილობის მაჩვენებელი</string>
+    <string name="anti_flicker_title">განათების ციმციმის შემცირება</string>
+    <string name="anti_flicker_auto">ავტომატური</string>
     <string name="gestures_title">ჟესტები</string>
     <string name="single_buttons_title">ცალკეული ღილაკები</string>
     <string name="camera_button_action_title">კამერის ღილაკის მოქმედება</string>

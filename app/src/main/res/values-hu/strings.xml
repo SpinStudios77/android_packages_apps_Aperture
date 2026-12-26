@@ -81,6 +81,8 @@
     <string name="shutter_sound_summary">Hang lejátszása képkészítéskor</string>
     <string name="leveler_title">Szintező</string>
     <string name="leveler_summary">A készülék tájolását mutató jelző</string>
+    <string name="anti_flicker_title">Fények villódzásának csökkentése</string>
+    <string name="anti_flicker_auto">Automatikus</string>
     <string name="gestures_title">Kézmozdulat-vezérlők</string>
     <string name="single_buttons_title">Egygombos</string>
     <string name="camera_button_action_title">A kamera-gomb művelete</string>

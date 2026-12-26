@@ -249,6 +249,17 @@ class Camera private constructor(
         setOf()
     }
 
+    val supportedAntiFlickerModes = camera2CameraInfo.getAndMapCameraCharacteristics(
+        CameraCharacteristics.CONTROL_AE_AVAILABLE_ANTIBANDING_MODES,
+    ) {
+        when (it) {
+            CameraCharacteristics.CONTROL_AE_ANTIBANDING_MODE_AUTO -> AntiFlickerMode.AUTO
+            CameraCharacteristics.CONTROL_AE_ANTIBANDING_MODE_50HZ -> AntiFlickerMode.HZ_50
+            CameraCharacteristics.CONTROL_AE_ANTIBANDING_MODE_60HZ -> AntiFlickerMode.HZ_60
+            else -> null
+        }
+    }
+
     val supportedHotPixelModes = camera2CameraInfo.getAndMapCameraCharacteristics(
         CameraCharacteristics.HOT_PIXEL_AVAILABLE_HOT_PIXEL_MODES,
     ) {

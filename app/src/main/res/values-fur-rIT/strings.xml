@@ -81,6 +81,8 @@
     <string name="shutter_sound_summary">Riprodûs un sun ae acuisizion</string>
     <string name="leveler_title">Nivel</string>
     <string name="leveler_summary">Indicadôr che al mostre l\'orientament dal dispositîf</string>
+    <string name="anti_flicker_title">Ridûs il sfarfalament des lûs</string>
+    <string name="anti_flicker_auto">Automatic</string>
     <string name="gestures_title">Mots</string>
     <string name="single_buttons_title">Botons singui</string>
     <string name="camera_button_action_title">Azion dal boton de fotocjamare</string>

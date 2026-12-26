@@ -81,6 +81,8 @@
     <string name="shutter_sound_summary">Een geluid afspelen bij afdrukken</string>
     <string name="leveler_title">Leveler</string>
     <string name="leveler_summary">Indicator die apparaatoriëntatie toont</string>
+    <string name="anti_flicker_title">Flikkering van lampen verminderen</string>
+    <string name="anti_flicker_auto">Automatisch</string>
     <string name="gestures_title">Gestures</string>
     <string name="single_buttons_title">Enkele knoppen</string>
     <string name="camera_button_action_title">Camera knop actie</string>

@@ -81,6 +81,8 @@
     <string name="shutter_sound_summary">Phát âm thanh khi chụp</string>
     <string name="leveler_title">Mức độ</string>
     <string name="leveler_summary">Chỉ báo hiển thị hướng thiết bị</string>
+    <string name="anti_flicker_title">Giảm nhấp nháy của đèn</string>
+    <string name="anti_flicker_auto">Tự động</string>
     <string name="gestures_title">Cử chỉ</string>
     <string name="single_buttons_title">Phím đơn</string>
     <string name="camera_button_action_title">Hành động nút máy ảnh</string>

@@ -81,6 +81,8 @@
     <string name="shutter_sound_summary">촬영을 시작할 때 소리 재생</string>
     <string name="leveler_title">레벨러</string>
     <string name="leveler_summary">기기 회전 상태를 보여주는 인디케이터 표시</string>
+    <string name="anti_flicker_title">조명 깜박임 줄이기</string>
+    <string name="anti_flicker_auto">자동</string>
     <string name="gestures_title">제스처</string>
     <string name="single_buttons_title">단일 버튼</string>
     <string name="camera_button_action_title">카메라 버튼 동작</string>

@@ -81,6 +81,8 @@
     <string name="shutter_sound_summary">Predvajaj zvok ob zajemu</string>
     <string name="leveler_title">Merilnik</string>
     <string name="leveler_summary">Kazalnik, ki kaže usmerjenost naprave</string>
+    <string name="anti_flicker_title">Zmanjšaj utripanje luči</string>
+    <string name="anti_flicker_auto">Samodejno</string>
     <string name="gestures_title">Poteze</string>
     <string name="single_buttons_title">Posamezni gumbi</string>
     <string name="camera_button_action_title">Dejanje gumba za fotoaparat</string>

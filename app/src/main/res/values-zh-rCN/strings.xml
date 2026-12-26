@@ -82,6 +82,8 @@
     <string name="shutter_sound_summary">捕获时播放声音</string>
     <string name="leveler_title">水平线</string>
     <string name="leveler_summary">显示设备方向的指示器</string>
+    <string name="anti_flicker_title">减少灯光闪烁</string>
+    <string name="anti_flicker_auto">自动</string>
     <string name="gestures_title">手势</string>
     <string name="single_buttons_title">单按钮</string>
     <string name="camera_button_action_title">相机按钮操作</string>

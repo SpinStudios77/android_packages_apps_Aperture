@@ -53,6 +53,8 @@
     <string name="shutter_sound_summary">Afspil en lyd ved optagelse</string>
     <string name="leveler_title">Leveler</string>
     <string name="leveler_summary">Indikator, der viser enhedens orientering</string>
+    <string name="anti_flicker_title">Reducer flimren fra lamper</string>
+    <string name="anti_flicker_auto">Automatisk</string>
     <string name="photo_capture_mode_title">Optagelses tilstand</string>
     <string name="photo_capture_mode_maximize_quality">Maksimér kvalitet</string>
     <string name="photo_capture_mode_minimize_latency">Minimér ventetid</string>

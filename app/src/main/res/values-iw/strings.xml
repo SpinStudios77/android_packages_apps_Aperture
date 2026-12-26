@@ -81,6 +81,8 @@
     <string name="shutter_sound_summary">השמעת צליל בעת הלכידה</string>
     <string name="leveler_title">מיישר</string>
     <string name="leveler_summary">מחוון המציג את כיוון המכשיר</string>
+    <string name="anti_flicker_title">הפחתת הבהוב תאורה</string>
+    <string name="anti_flicker_auto">אוטומטי</string>
     <string name="gestures_title">מחוות</string>
     <string name="single_buttons_title">לחצן יחיד</string>
     <string name="camera_button_action_title">פעולת לחצן המצלמה</string>

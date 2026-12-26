@@ -80,6 +80,8 @@
     <string name="shutter_sound_summary">Відтворювати звук про захоплення</string>
     <string name="leveler_title">Вирівнювач</string>
     <string name="leveler_summary">Індикатор орієнтації пристрою</string>
+    <string name="anti_flicker_title">Зменшення мерехтіння світла</string>
+    <string name="anti_flicker_auto">Автоматично</string>
     <string name="gestures_title">Жести</string>
     <string name="single_buttons_title">Одинарні кнопки</string>
     <string name="camera_button_action_title">Дія кнопки камери</string>

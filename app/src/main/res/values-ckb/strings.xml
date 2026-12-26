@@ -81,6 +81,8 @@
     <string name="shutter_sound_summary">لەکاتی وێنەگرتندا دەنگێک لێ بدە</string>
     <string name="leveler_title">ڕێکخەری ئاست</string>
     <string name="leveler_summary">نیشاندەرێک کە هاوسەنگیی ئاراستەی ئامێرەکە نیشان دەدات</string>
+    <string name="anti_flicker_title">کەمکردنەوەی چریسکەی ڕووناکی</string>
+    <string name="anti_flicker_auto">خۆکار</string>
     <string name="gestures_title">ئاماژە جوڵەییەکان (Gestures)</string>
     <string name="single_buttons_title">دوگمە تاکەکان</string>
     <string name="camera_button_action_title">کرداری دوگمەی کامێرا</string>

@@ -67,6 +67,8 @@
     <string name="shutter_sound_summary">Reproduz un soníu al capturar</string>
     <string name="leveler_title">Nivelador</string>
     <string name="leveler_summary">Un indicador qu\'amuesa la orientación del preséu</string>
+    <string name="anti_flicker_title">Amenorgar el pestañéu de les lluces</string>
+    <string name="anti_flicker_auto">Automático</string>
     <string name="gestures_title">Xestos</string>
     <string name="single_buttons_title">Botones individuales</string>
     <string name="camera_button_action_title">Aición del botón de la cámara</string>

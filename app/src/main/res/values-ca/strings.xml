@@ -81,6 +81,8 @@
     <string name="shutter_sound_summary">Reprodueix un so durant la captura</string>
     <string name="leveler_title">Nivelador</string>
     <string name="leveler_summary">Indicador que mostra l\'orientació del dispositiu</string>
+    <string name="anti_flicker_title">Redueix el parpelleig dels llums</string>
+    <string name="anti_flicker_auto">Automàtic</string>
     <string name="gestures_title">Gestos</string>
     <string name="single_buttons_title">Botons individuals</string>
     <string name="camera_button_action_title">Acció del botó de la càmera</string>

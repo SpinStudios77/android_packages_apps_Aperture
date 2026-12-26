@@ -81,6 +81,8 @@
     <string name="shutter_sound_summary">撮影時に音を鳴らします</string>
     <string name="leveler_title">水準器</string>
     <string name="leveler_summary">デバイスの回転の向きを表します</string>
+    <string name="anti_flicker_title">照明のちらつきを軽減</string>
+    <string name="anti_flicker_auto">自動</string>
     <string name="gestures_title">ジェスチャー</string>
     <string name="single_buttons_title">シングルボタン</string>
     <string name="camera_button_action_title">カメラボタンの動作</string>

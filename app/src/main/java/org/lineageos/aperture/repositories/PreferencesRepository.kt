@@ -19,6 +19,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.shareIn
 import org.lineageos.aperture.ext.preferenceFlow
+import org.lineageos.aperture.models.AntiFlickerMode
 import org.lineageos.aperture.models.CameraFacing
 import org.lineageos.aperture.models.CameraMode
 import org.lineageos.aperture.models.ColorCorrectionAberrationMode
@@ -385,6 +386,21 @@ class PreferencesRepository(
                 DistortionCorrectionMode.OFF -> "off"
                 DistortionCorrectionMode.FAST -> "fast"
                 DistortionCorrectionMode.HIGH_QUALITY -> "high_quality"
+            }
+        },
+    ).asPreferenceHolder()
+
+    /**
+     * Desired [AntiFlickerMode].
+     */
+    val antiFlickerMode = enumPreference(
+        key = "anti_flicker",
+        defaultValue = AntiFlickerMode.AUTO,
+        enumMapper = {
+            when (it) {
+                AntiFlickerMode.AUTO -> "auto"
+                AntiFlickerMode.HZ_50 -> "50hz"
+                AntiFlickerMode.HZ_60 -> "60hz"
             }
         },
     ).asPreferenceHolder()

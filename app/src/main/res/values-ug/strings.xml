@@ -81,6 +81,8 @@
     <string name="shutter_sound_summary">سۈرەت تارتقاندا ئاۋاز قويىدۇ</string>
     <string name="leveler_title">شەيتان</string>
     <string name="leveler_summary">ئۈسكۈنە يۆنىلىشىنى كۆرسىتىدىغان كۆرسەتكۈچ</string>
+    <string name="anti_flicker_title">چىراغ لىپىلدىشىنى ئازايتىش</string>
+    <string name="anti_flicker_auto">ئاپتوماتىك</string>
     <string name="gestures_title">قول ئىشارەت</string>
     <string name="single_buttons_title">يەككە توپچە</string>
     <string name="camera_button_action_title">كامېرا توپچە مەشغۇلاتى</string>

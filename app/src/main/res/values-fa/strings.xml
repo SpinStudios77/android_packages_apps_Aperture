@@ -81,6 +81,8 @@
     <string name="shutter_sound_summary">پخش صدای شاتر هنگام عکس گرفتن</string>
     <string name="leveler_title">تراز کننده</string>
     <string name="leveler_summary">نشانگری که جهت دستگاه را نشان می دهد</string>
+    <string name="anti_flicker_title">کاهش سوسو زدن چراغ‌ها</string>
+    <string name="anti_flicker_auto">خودکار</string>
     <string name="gestures_title">حرکات</string>
     <string name="single_buttons_title">دکمه های تکی</string>
     <string name="camera_button_action_title">عملکرد دکمه دوربین</string>

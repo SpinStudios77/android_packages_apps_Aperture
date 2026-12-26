@@ -81,6 +81,8 @@
     <string name="shutter_sound_summary">Αναπαραγωγή ήχου κατά τη λήψη</string>
     <string name="leveler_title">Ένδειξη κλίσης</string>
     <string name="leveler_summary">Δείκτης που εμφανίζει την κλίση της συσκευής</string>
+    <string name="anti_flicker_title">Μείωση τρεμοπαίγματος φώτων</string>
+    <string name="anti_flicker_auto">Αυτόματα</string>
     <string name="gestures_title">Χειρονομίες</string>
     <string name="single_buttons_title">Μονά πλήκτρα</string>
     <string name="camera_button_action_title">Ενέργεια πλήκτρου κάμερας</string>

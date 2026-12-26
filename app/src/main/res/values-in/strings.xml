@@ -99,4 +99,6 @@
     <string name="camera_mode_qr">Pindai</string>
     <string name="video_mirror_mode_off">Nonaktif</string>
     <string name="video_mirror_mode_on">Aktif</string>
+    <string name="anti_flicker_title">Kurangi kedipan lampu</string>
+    <string name="anti_flicker_auto">Otomatis</string>
 </resources>

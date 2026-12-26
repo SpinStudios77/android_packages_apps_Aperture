@@ -81,6 +81,8 @@
     <string name="shutter_sound_summary">Çəkiliş edərkən səs oxut</string>
     <string name="leveler_title">Düzləşdirici</string>
     <string name="leveler_summary">Cihazın istiqamətini göstərən göstərici</string>
+    <string name="anti_flicker_title">İşıq titrəməsini azalt</string>
+    <string name="anti_flicker_auto">Avtomatik</string>
     <string name="gestures_title">Jestlər</string>
     <string name="single_buttons_title">Tək düymələr</string>
     <string name="camera_button_action_title">Kamera düymə fəaliyyəti</string>

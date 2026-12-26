@@ -102,4 +102,6 @@
     <string name="camera_mode_video">Video</string>
     <string name="camera_mode_qr">Skanna</string>
     <string name="video_mirror_mode_off">Av</string>
+    <string name="anti_flicker_title">Minska flimmer från lampor</string>
+    <string name="anti_flicker_auto">Automatiskt</string>
 </resources>

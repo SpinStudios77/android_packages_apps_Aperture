@@ -92,6 +92,7 @@ import org.lineageos.aperture.ext.flashMode
 import org.lineageos.aperture.ext.mapToRange
 import org.lineageos.aperture.ext.px
 import org.lineageos.aperture.ext.scale
+import org.lineageos.aperture.ext.setAntiFlickerMode
 import org.lineageos.aperture.ext.setColorCorrectionAberrationMode
 import org.lineageos.aperture.ext.setDistortionCorrectionMode
 import org.lineageos.aperture.ext.setEdgeMode
@@ -1688,6 +1689,7 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
                         else -> null
                     } ?: VideoStabilizationMode.OFF
                 )
+                .setAntiFlickerMode(camera2Options.antiFlickerMode)
                 .setEdgeMode(camera2Options.edgeMode)
                 .setNoiseReductionMode(camera2Options.noiseReductionMode)
                 .setShadingMode(camera2Options.shadingMode)

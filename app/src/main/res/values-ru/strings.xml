@@ -81,6 +81,8 @@
     <string name="shutter_sound_summary">Воспроизвести звук при съемке</string>
     <string name="leveler_title">Уровень</string>
     <string name="leveler_summary">Индикатор, показывающий ориентацию устройства</string>
+    <string name="anti_flicker_title">Уменьшение мерцания света</string>
+    <string name="anti_flicker_auto">Автоматически</string>
     <string name="gestures_title">Жесты</string>
     <string name="single_buttons_title">Управление одной кнопкой</string>
     <string name="camera_button_action_title">Действие кнопки камеры</string>

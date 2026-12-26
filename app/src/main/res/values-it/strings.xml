@@ -81,6 +81,8 @@
     <string name="shutter_sound_summary">Riproduci un suono all\'acquisizione</string>
     <string name="leveler_title">Livella</string>
     <string name="leveler_summary">Indicatore che mostra l\'inclinazione del dispositivo</string>
+    <string name="anti_flicker_title">Riduci lo sfarfallio delle luci</string>
+    <string name="anti_flicker_auto">Automatico</string>
     <string name="gestures_title">Gesti</string>
     <string name="single_buttons_title">Singoli tasti</string>
     <string name="camera_button_action_title">Azione del tasto fotocamera</string>

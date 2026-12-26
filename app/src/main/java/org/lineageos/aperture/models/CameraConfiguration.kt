@@ -17,6 +17,7 @@ sealed interface CameraConfiguration {
     /**
      * Camera2 interop options.
      *
+     * @param antiFlickerMode The [AntiFlickerMode] to use
      * @param edgeMode The [EdgeMode] to use
      * @param noiseReductionMode The [NoiseReductionMode] to use
      * @param shadingMode The [ShadingMode] to use
@@ -25,6 +26,7 @@ sealed interface CameraConfiguration {
      * @param hotPixelMode The [HotPixelMode] to use
      */
     data class Camera2Options(
+        val antiFlickerMode: AntiFlickerMode?,
         val edgeMode: EdgeMode?,
         val noiseReductionMode: NoiseReductionMode?,
         val shadingMode: ShadingMode?,
@@ -37,6 +39,7 @@ sealed interface CameraConfiguration {
              * Default instance that will not alter Camera2 options.
              */
             val DEFAULT = Camera2Options(
+                antiFlickerMode = null,
                 edgeMode = null,
                 noiseReductionMode = null,
                 shadingMode = null,

@@ -81,6 +81,8 @@
     <string name="shutter_sound_summary">Reprodue unu sonu a sa catura</string>
     <string name="leveler_title">Livelladore</string>
     <string name="leveler_summary">Indicadore chi mustrat s\'orientamentu de s\'ischermu</string>
+    <string name="anti_flicker_title">Mìnima su trèmulu de sas lughes</string>
+    <string name="anti_flicker_auto">Automàticu</string>
     <string name="gestures_title">Gestos</string>
     <string name="single_buttons_title">Butones individuales</string>
     <string name="camera_button_action_title">Atzione de su butone de sa càmera</string>

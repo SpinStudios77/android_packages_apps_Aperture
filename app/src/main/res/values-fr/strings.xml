@@ -81,6 +81,8 @@
     <string name="shutter_sound_summary">Jouer un son lors de la capture</string>
     <string name="leveler_title">Indicateur d\'inclinaison</string>
     <string name="leveler_summary">Indicateur de l\'orientation de l\'appareil</string>
+    <string name="anti_flicker_title">Réduire le scintillement des lumières</string>
+    <string name="anti_flicker_auto">Automatique</string>
     <string name="gestures_title">Gestes</string>
     <string name="single_buttons_title">Boutons simples</string>
     <string name="camera_button_action_title">Action du bouton de l\'appareil photo</string>

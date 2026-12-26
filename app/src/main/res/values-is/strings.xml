@@ -76,6 +76,8 @@
     <string name="shutter_sound_summary">Spila hljóð við töku myndar</string>
     <string name="leveler_title">Hallamál</string>
     <string name="leveler_summary">Vísir sem sýnir stefnu tækis</string>
+    <string name="anti_flicker_title">Minnka flökt frá ljósum</string>
+    <string name="anti_flicker_auto">Sjálfvirkt</string>
     <string name="photo_capture_mode_title">Upptökuhamur</string>
     <string name="photo_capture_mode_maximize_quality">Hámarka gæði</string>
     <string name="photo_capture_mode_minimize_latency">Lágmarka töf</string>

@@ -5,6 +5,10 @@
 
 package org.lineageos.aperture
 
+import android.hardware.camera2.CameraAccessException
+import android.hardware.camera2.CameraCharacteristics
+import android.hardware.camera2.CameraManager
+import android.hardware.camera2.CameraMetadata
 import android.hardware.input.InputManager
 import android.os.Bundle
 import android.util.Log
@@ -153,6 +157,10 @@ class SettingsActivity : AppCompatActivity(R.layout.activity_settings) {
     }
 
     class RootSettingsFragment : SettingsFragment(R.xml.root_preferences) {
+        private val advancedPreferenceCategory by lazy {
+            findPreference<PreferenceCategory>("advanced")
+        }
+        private val antiFlicker by lazy { findPreference<ListPreference>("anti_flicker") }
         private val enableZsl by lazy { findPreference<SwitchPreference>("enable_zsl")!! }
         private val photoCaptureMode by lazy {
             findPreference<ListPreference>("photo_capture_mode")!!
@@ -206,10 +214,43 @@ class SettingsActivity : AppCompatActivity(R.layout.activity_settings) {
                     }
             }
             shutterSound?.isVisible = !CameraSoundsUtils.mustPlaySounds
+            // The processing settings are the only ones in there. LEGACY cameras ignore all of them
+            // (edges, noise, shading, ...)
+            advancedPreferenceCategory?.isVisible = anyCamera {
+                it.get(CameraCharacteristics.INFO_SUPPORTED_HARDWARE_LEVEL) !=
+                        CameraMetadata.INFO_SUPPORTED_HARDWARE_LEVEL_LEGACY
+            }
+            antiFlicker?.isVisible = anyCamera {
+                it.get(CameraCharacteristics.CONTROL_AE_AVAILABLE_ANTIBANDING_MODES)?.toList()
+                    ?.containsAll(
+                        listOf(
+                            CameraMetadata.CONTROL_AE_ANTIBANDING_MODE_50HZ,
+                            CameraMetadata.CONTROL_AE_ANTIBANDING_MODE_60HZ,
+                        )
+                    ) ?: false
+            }
 
             // Photo capture mode
             photoCaptureMode.onPreferenceChangeListener = photoCaptureModePreferenceChangeListener
             enableZsl.isEnabled = photoCaptureMode.value == "minimize_latency"
+        }
+
+        /**
+         * Whether a setting makes sense for at least one camera.
+         * @param supports tells for a camera's characteristics whether it does
+         * @return true if so, also if the cameras can't be asked
+         */
+        private fun anyCamera(supports: (CameraCharacteristics) -> Boolean): Boolean {
+            val cameraManager = requireContext().getSystemService(CameraManager::class.java)
+
+            return try {
+                cameraManager.cameraIdList.any {
+                    supports(cameraManager.getCameraCharacteristics(it))
+                }
+            } catch (e: CameraAccessException) {
+                Log.w(LOG_TAG, "Can't get the cameras' characteristics", e)
+                true
+            }
         }
     }
 

@@ -125,4 +125,6 @@
     <string name="camera_mode_qr">掃描</string>
     <string name="video_mirror_mode_off">關閉</string>
     <string name="video_mirror_mode_on">開啟</string>
+    <string name="anti_flicker_title">減少燈光閃爍</string>
+    <string name="anti_flicker_auto">自動</string>
 </resources>

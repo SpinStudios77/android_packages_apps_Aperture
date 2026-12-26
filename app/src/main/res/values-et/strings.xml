@@ -11,4 +11,6 @@
     <string name="video_header">Video</string>
     <string name="shortcut_selfie">Tee selfi</string>
     <string name="shortcut_video">Tee video</string>
+    <string name="anti_flicker_title">Vähenda valguse virvendust</string>
+    <string name="anti_flicker_auto">Automaatne</string>
 </resources>

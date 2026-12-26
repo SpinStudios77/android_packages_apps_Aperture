@@ -10,6 +10,7 @@ import android.hardware.camera2.CaptureRequest
 import android.os.Build
 import androidx.camera.camera2.interop.CaptureRequestOptions
 import androidx.core.util.toRange
+import org.lineageos.aperture.models.AntiFlickerMode
 import org.lineageos.aperture.models.ColorCorrectionAberrationMode
 import org.lineageos.aperture.models.DistortionCorrectionMode
 import org.lineageos.aperture.models.EdgeMode
@@ -50,6 +51,19 @@ fun CaptureRequestOptions.Builder.setVideoStabilizationMode(
                 CameraMetadata.CONTROL_VIDEO_STABILIZATION_MODE_ON
             }
 
+        null -> null
+    }
+)
+
+@androidx.camera.camera2.interop.ExperimentalCamera2Interop
+fun CaptureRequestOptions.Builder.setAntiFlickerMode(
+    antiFlickerMode: AntiFlickerMode?
+) = setOrClearCaptureRequestOption(
+    CaptureRequest.CONTROL_AE_ANTIBANDING_MODE,
+    when (antiFlickerMode) {
+        AntiFlickerMode.AUTO -> CameraMetadata.CONTROL_AE_ANTIBANDING_MODE_AUTO
+        AntiFlickerMode.HZ_50 -> CameraMetadata.CONTROL_AE_ANTIBANDING_MODE_50HZ
+        AntiFlickerMode.HZ_60 -> CameraMetadata.CONTROL_AE_ANTIBANDING_MODE_60HZ
         null -> null
     }
 )

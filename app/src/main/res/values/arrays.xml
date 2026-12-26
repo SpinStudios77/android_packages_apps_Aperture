@@ -176,6 +176,18 @@
     </string-array>
 
     <!-- Video mirror mode preference -->
+    <string-array name="anti_flicker_entries" translatable="false">
+        <item>@string/anti_flicker_auto</item>
+        <item>@string/anti_flicker_50hz</item>
+        <item>@string/anti_flicker_60hz</item>
+    </string-array>
+
+    <string-array name="anti_flicker_values" translatable="false">
+        <item>auto</item>
+        <item>50hz</item>
+        <item>60hz</item>
+    </string-array>
+
     <string-array name="video_mirror_mode_entries" translatable="false">
         <item>@string/video_mirror_mode_off</item>
         <item>@string/video_mirror_mode_on</item>

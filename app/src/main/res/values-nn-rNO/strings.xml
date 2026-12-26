@@ -81,6 +81,8 @@
     <string name="shutter_sound_summary">Spela av ein lyd ved opptak</string>
     <string name="leveler_title">Vater</string>
     <string name="leveler_summary">Viser korleis eininga vert halden</string>
+    <string name="anti_flicker_title">Reduser flimring frå lys</string>
+    <string name="anti_flicker_auto">Automatisk</string>
     <string name="gestures_title">Rørsler</string>
     <string name="single_buttons_title">Einskildknappar</string>
     <string name="camera_button_action_title">Handling for kameraknappen</string>

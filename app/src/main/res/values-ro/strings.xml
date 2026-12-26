@@ -81,6 +81,8 @@
     <string name="shutter_sound_summary">Redă un sunet la captură</string>
     <string name="leveler_title">Boloboc</string>
     <string name="leveler_summary">Indicator care arată orientarea dispozitivului</string>
+    <string name="anti_flicker_title">Redu pâlpâirea luminilor</string>
+    <string name="anti_flicker_auto">Automat</string>
     <string name="gestures_title">Gesturi</string>
     <string name="single_buttons_title">Butoane individuale</string>
     <string name="camera_button_action_title">Acțiune buton cameră</string>

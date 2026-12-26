@@ -81,6 +81,8 @@
     <string name="shutter_sound_summary">Přehrát zvuk závěrky</string>
     <string name="leveler_title">Umělý horizont</string>
     <string name="leveler_summary">Indikátor orientace zařízení</string>
+    <string name="anti_flicker_title">Omezit blikání světel</string>
+    <string name="anti_flicker_auto">Automaticky</string>
     <string name="gestures_title">Gesta</string>
     <string name="single_buttons_title">Jednotlivá tlačítka</string>
     <string name="camera_button_action_title">Akce tlačítka fotoaparátu</string>

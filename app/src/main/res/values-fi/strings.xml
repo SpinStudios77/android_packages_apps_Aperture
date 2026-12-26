@@ -37,4 +37,6 @@
     <string name="hot_pixel_mode_fast">Nopea</string>
     <string name="hot_pixel_mode_high_quality">Korkealaatuinen</string>
     <string name="video_mirror_mode_on_ffc_only">Vain etukamera</string>
+    <string name="anti_flicker_title">Vähennä valojen välkyntää</string>
+    <string name="anti_flicker_auto">Automaattinen</string>
 </resources>

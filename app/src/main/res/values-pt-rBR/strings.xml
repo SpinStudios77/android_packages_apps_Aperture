@@ -81,6 +81,8 @@
     <string name="shutter_sound_summary">Tocar um som ao capturar</string>
     <string name="leveler_title">Nivelador</string>
     <string name="leveler_summary">Indicador que mostra a orientação do dispositivo</string>
+    <string name="anti_flicker_title">Reduzir a cintilação das luzes</string>
+    <string name="anti_flicker_auto">Automático</string>
     <string name="gestures_title">Gestos</string>
     <string name="single_buttons_title">Botões únicos</string>
     <string name="camera_button_action_title">Ação do botão de câmera</string>

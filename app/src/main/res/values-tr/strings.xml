@@ -81,6 +81,8 @@
     <string name="shutter_sound_summary">Çekim yaparken ses çal</string>
     <string name="leveler_title">Eşitleyici</string>
     <string name="leveler_summary">Cihaz yönünü gösteren gösterge</string>
+    <string name="anti_flicker_title">Işık titremesini azalt</string>
+    <string name="anti_flicker_auto">Otomatik</string>
     <string name="gestures_title">Hareketler</string>
     <string name="single_buttons_title">Tek tuşlar</string>
     <string name="camera_button_action_title">Kamera düğmesi eylemi</string>
